@@ -1,0 +1,8 @@
+# 不要なファイルや秘密情報を公開しないための設定
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+
+# 今回のデプロイ自動化スクリプト自体も公開しないようにします
+deploy_to_github.ps1

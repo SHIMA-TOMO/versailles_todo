@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麗しのTODOリスト</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- エレガントな明朝体フォントをGoogle Fontsから読み込みます -->
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌹 麗しのTODOリスト 🌹</h1>
+            <p class="subtitle">〜気高き乙女の日常の務め〜</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <input type="text" id="todo-input" placeholder="新たな務めを記すのよ...">
+                <button id="add-btn">お申し付け</button>
+            </div>
+
+            <ul id="todo-list" class="todo-list">
+                <!-- ここにTODOが追加されます -->
+            </ul>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+:root {
+    --primary-color: #d14168; /* 高貴なローズレッド */
+    --secondary-color: #d4af37; /* エレガントなゴールド */
+    --bg-color: #ffffff;
+    --text-color: #5a2e3d;
+    --border-color: #e6b8a2;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Shippori Mincho', serif;
+    background-color: #fce4ec; /* 柔らかなピンク */
+    background-image: radial-gradient(#f8bbd0 2px, transparent 2px); /* ドット柄で可愛らしく */
+    background-size: 30px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+.container {
+    background-color: var(--bg-color);
+    width: 90%;
+    max-width: 500px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(209, 65, 104, 0.2);
+    border: 4px solid var(--secondary-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 飾り枠の擬似要素 */
+.container::before, .container::after {
+    content: "❀";
+    position: absolute;
+    font-size: 50px;
+    color: var(--secondary-color);
+    opacity: 0.3;
+}
+
+.container::before {
+    top: -5px;
+    left: 5px;
+}
+
+.container::after {
+    bottom: -15px;
+    right: 5px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px dashed var(--border-color);
+    padding-bottom: 20px;
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 28px;
+    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #8b5a6b;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 16px;
+    color: var(--text-color);
+    outline: none;
+    transition: all 0.3s;
+    background-color: #fffafb;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(209, 65, 104, 0.2);
+}
+
+button {
+    font-family: 'Shippori Mincho', serif;
+    background: linear-gradient(135deg, var(--primary-color), #b02a4b);
+    color: white;
+    border: 2px solid var(--secondary-color);
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(209, 65, 104, 0.4);
+    background: linear-gradient(135deg, #e34c77, var(--primary-color));
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.todo-list li {
+    background-color: #fff5f8;
+    border-left: 5px solid var(--primary-color);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(20px); }
+}
+
+.todo-list li.completed .todo-text {
+    text-decoration: line-through;
+    color: #bfa0ab;
+}
+
+.todo-list li.completed {
+    border-left-color: #e6b8a2;
+    background-color: #fcfcfc;
+    box-shadow: none;
+}
+
+.todo-text {
+    font-size: 17px;
+    word-break: break-word;
+    cursor: pointer;
+    flex: 1;
+    margin-right: 15px;
+    line-height: 1.4;
+}
+
+.action-btns {
+    display: flex;
+    gap: 8px;
+}
+
+.check-btn, .delete-btn {
+    padding: 6px 12px;
+    font-size: 14px;
+    border-width: 1px;
+    border-radius: 6px;
+}
+
+.check-btn {
+    background: #fff;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: none;
+}
+
+.check-btn.checked {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.delete-btn {
+    background: #fff;
+    color: #a38992;
+    border-color: #d1c4c8;
+    box-shadow: none;
+}
+
+.delete-btn:hover {
+    background: #e66085;
+    color: white;
+    border-color: #e66085;
+    background-image: none;
+}
